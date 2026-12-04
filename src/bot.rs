@@ -508,7 +508,7 @@ mod tests {
             .returning(|_| Ok(response(Vec::new())));
         bot.expect_send_rich_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(10)
+                params.chat_id == Some(ChatId::Integer(10))
                     && params
                         .rich_message
                         .markdown

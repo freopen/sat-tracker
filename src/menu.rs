@@ -471,7 +471,7 @@ mod tests {
             ctx.bot
                 .expect_send_message()
                 .withf(|params| {
-                    params.chat_id == ChatId::Integer(10)
+                    params.chat_id == Some(ChatId::Integer(10))
                         && params.parse_mode == Some(ParseMode::MarkdownV2)
                         && params.disable_notification == Some(true)
                         && params.text.contains("![")

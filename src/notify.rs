@@ -195,7 +195,7 @@ mod tests {
             ctx.bot
                 .expect_send_message()
                 .withf(move |params| {
-                    params.chat_id == ChatId::Integer(20)
+                    params.chat_id == Some(ChatId::Integer(20))
                         && params.parse_mode == Some(ParseMode::MarkdownV2)
                         && params.text.contains(body)
                 })
@@ -216,7 +216,7 @@ mod tests {
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
             .times(2)
@@ -238,7 +238,7 @@ mod tests {
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
                     && params.text.chars().count() == 4_096
             })
@@ -258,14 +258,14 @@ mod tests {
         let mut sequence = Sequence::new();
         ctx.bot
             .expect_send_rich_message()
-            .withf(|params| params.chat_id == ChatId::Integer(10))
+            .withf(|params| params.chat_id == Some(ChatId::Integer(10)))
             .times(1)
             .in_sequence(&mut sequence)
             .returning(|_| Ok(success()));
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
             .times(1)
@@ -284,14 +284,14 @@ mod tests {
         let mut sequence = Sequence::new();
         ctx.bot
             .expect_send_rich_message()
-            .withf(|params| params.chat_id == ChatId::Integer(10))
+            .withf(|params| params.chat_id == Some(ChatId::Integer(10)))
             .times(1)
             .in_sequence(&mut sequence)
             .returning(|_| Ok(success()));
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
             .times(1)
@@ -310,14 +310,14 @@ mod tests {
         let mut sequence = Sequence::new();
         ctx.bot
             .expect_send_rich_message()
-            .withf(|params| params.chat_id == ChatId::Integer(10))
+            .withf(|params| params.chat_id == Some(ChatId::Integer(10)))
             .times(1)
             .in_sequence(&mut sequence)
             .returning(|_| Ok(success()));
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
             .times(1)
@@ -337,14 +337,14 @@ mod tests {
         let mut sequence = Sequence::new();
         ctx.bot
             .expect_send_rich_message()
-            .withf(|params| params.chat_id == ChatId::Integer(10))
+            .withf(|params| params.chat_id == Some(ChatId::Integer(10)))
             .times(1)
             .in_sequence(&mut sequence)
             .returning(|_| Ok(success()));
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
             .times(1)
@@ -352,7 +352,7 @@ mod tests {
             .returning(|_| Err(api_error(400)));
         ctx.bot
             .expect_send_message()
-            .withf(|params| params.chat_id == ChatId::Integer(20))
+            .withf(|params| params.chat_id == Some(ChatId::Integer(20)))
             .times(1)
             .in_sequence(&mut sequence)
             .returning(|_| Err(api_error(400)));
@@ -378,7 +378,7 @@ mod tests {
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.text == "bad \\*"
                     && params.parse_mode == Some(ParseMode::MarkdownV2)
             })
@@ -388,7 +388,7 @@ mod tests {
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.text == "SAFETY ALERT: alert mail"
                     && params.disable_notification.is_none()
             })
@@ -411,7 +411,7 @@ mod tests {
         ctx.bot
             .expect_send_message()
             .withf(|params| {
-                params.chat_id == ChatId::Integer(20)
+                params.chat_id == Some(ChatId::Integer(20))
                     && params.text == "SAFETY ALERT: alert mail"
                     && params.disable_notification.is_none()
             })

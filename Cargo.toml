@@ -16,7 +16,7 @@ chrono = "0.4"
 sea-orm = { version = "2.0.2", default-features = false, features = ["macros", "sqlx-sqlite", "runtime-tokio-rustls", "with-chrono", "with-json"] }
 sea-orm-migration = { version = "2.0.2", default-features = false, features = ["sqlx-sqlite", "runtime-tokio-rustls", "with-chrono"] }
 figment = { version = "0.10", features = ["yaml"] }
-frankenstein = { version = "0.52", features = ["client-reqwest"] }
+frankenstein = { version = "0.54", features = ["client-reqwest"] }
 mail-parser = "1"
 minijinja = { version = "3", features = ["fuel", "serde"] }
 regex = "1"
