@@ -3,6 +3,13 @@
 Release-plz maintains this file from Conventional Commits starting with the next
 release. Earlier releases are recorded in Git history.
 
+## [0.6.7](https://github.com/freopen/sat-tracker/compare/v0.6.6...v0.6.7) - 2026-12-07
+
+### Fixed
+
+- *(deps)* update dependencies ([#63](https://github.com/freopen/sat-tracker/pull/63))
+- *(deps)* update rust crate frankenstein to v0.54
+
 ## [0.6.6](https://github.com/freopen/sat-tracker/compare/v0.6.5...v0.6.6) - 2026-11-16
 
 ### Other
