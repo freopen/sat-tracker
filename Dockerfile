@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS dev
+FROM docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS dev
 RUN chmod 1777 /tmp
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -11,7 +11,7 @@ RUN apt-get update \
     && echo 'vscode ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
     && chmod 0440 /etc/sudoers.d/vscode
 
-COPY --from=ghcr.io/j178/prek:latest@sha256:06c19bf2e3b9819dea21f37f18ca9ecadd209330a91d2959691eeba8190b81e3 /prek /usr/local/bin/prek
+COPY --from=ghcr.io/j178/prek:latest@sha256:9bb54ea90e8d05c35700e73f5b1d4cb268b30f28f020943b0cabfd96e684c003 /prek /usr/local/bin/prek
 
 COPY --from=docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 /usr/local/bin/actionlint /usr/local/bin/actionlint
 
