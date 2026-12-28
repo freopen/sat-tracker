@@ -3,6 +3,12 @@
 Release-plz maintains this file from Conventional Commits starting with the next
 release. Earlier releases are recorded in Git history.
 
+## [0.6.9](https://github.com/freopen/sat-tracker/compare/v0.6.8...v0.6.9) - 2026-12-28
+
+### Fixed
+
+- *(deps)* update dependencies ([#68](https://github.com/freopen/sat-tracker/pull/68))
+
 ## [0.6.8](https://github.com/freopen/sat-tracker/compare/v0.6.7...v0.6.8) - 2026-12-21
 
 ### Fixed
